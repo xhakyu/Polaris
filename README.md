@@ -44,8 +44,14 @@ Open Anyway.
 ## Free trial and license
 
 Everything is free for 7 days. After that, the stat panel's System and Sound tabs stay free, and a license key
-unlocks everything else. Enter it in Polaris › Settings › License. Each key works on 2 Macs; deactivate it in
-Settings › License to move it to another Mac.
+unlocks everything else.
+
+**[Buy Polaris: $19.99, once](https://polaris-license.polaris-app.workers.dev/buy)**, or click Buy Polaris in the
+app. Checkout is by Stripe; your license key shows on the page after paying. Enter it in Polaris › Settings ›
+License.
+
+A key works on one Mac at a time: to move it, deactivate it in Settings › License on the old Mac first. Keep your
+key safe: a lost key, or a key left on a lost Mac, can't be recovered or freed, and purchases aren't refunded.
 
 ## Uninstall
 
