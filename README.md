@@ -7,7 +7,9 @@ timer and notes in the **island panel** that drops out of the notch.
 
 ![The stat panel: live system stats, per-app sound and fan curves](assets/stat-panel.png)
 
-![The island panel: agenda, notes and a study timer from the notch](assets/island-panel.png)
+![The island panel: agenda, tasks and a study timer from the notch](assets/island-panel.png)
+
+![The glance: your next event or task, right in the menu bar](assets/glance.png)
 
 ![Free for 7 days, then buy once and keep it](assets/welcome.png)
 
