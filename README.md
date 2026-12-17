@@ -9,7 +9,9 @@ timer and notes in the **island panel** that drops out of the notch.
 
 ![The island panel: agenda, tasks and a study timer from the notch](assets/island-panel.png)
 
-![The glance: your next event or task, right in the menu bar](assets/glance.png)
+![Sticky notes: checklists, stacks and pins, synced with Apple Notes](assets/notes.png)
+
+![The glance: your next event, task or study timer, right in the menu bar](assets/glance.png)
 
 ![Free for 7 days, then buy once and keep it](assets/welcome.png)
 
