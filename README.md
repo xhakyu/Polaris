@@ -1,7 +1,15 @@
 # Polaris for macOS
 
+![Polaris: your Mac's vitals, sound and focus, one click from the menu bar](assets/hero.png)
+
 Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, study
 timer and notes in the **island panel** that drops out of the notch.
+
+![The stat panel: live system stats, per-app sound and fan curves](assets/stat-panel.png)
+
+![The island panel: agenda, notes and a study timer from the notch](assets/island-panel.png)
+
+![Free for 7 days, then buy once and keep it](assets/welcome.png)
 
 This repository holds only the downloads and the installer. Polaris's source is not public.
 
