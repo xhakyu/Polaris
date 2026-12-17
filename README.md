@@ -1,0 +1,32 @@
+# Polaris for macOS
+
+Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, study
+timer and notes in the **island panel** that drops out of the notch.
+
+This repository holds only the downloads and the installer. Polaris's source is not public.
+
+## Install
+
+In Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xhakyu/polaris-releases/main/install.sh | bash
+```
+
+The installer downloads the latest Polaris, checks it against its published checksum, puts it in Applications and
+opens it. Or download the `.dmg` from [Releases](https://github.com/xhakyu/polaris-releases/releases) and drag
+Polaris into Applications. macOS may ask you to allow it the first time: System Settings › Privacy & Security ›
+Open Anyway.
+
+**Needs:** a Mac with Apple silicon and macOS 14 or later.
+
+## Free trial and license
+
+Everything is free for 7 days. After that, the stat panel's System and Sound tabs stay free, and a license key
+unlocks everything else. Enter it in Polaris › Settings › License. Each key works on 2 Macs; deactivate it in
+Settings › License to move it to another Mac.
+
+## Uninstall
+
+Quit Polaris, then move it from Applications to the Trash. Its settings and notes are in
+`~/Library/Application Support/Polaris` and `~/Library/Preferences/com.polaris.Polaris.plist`.

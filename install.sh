@@ -1,0 +1,53 @@
+#!/bin/bash
+# Installs Polaris from its release download: the built app only, never the source. Polaris is free for 7 days,
+# then needs a license key (Settings › License).
+#
+#   curl -fsSL https://raw.githubusercontent.com/xhakyu/polaris-releases/main/install.sh | bash
+#
+# POLARIS_DMG_URL and POLARIS_INSTALL_DIR override the download and the install folder (for testing).
+set -euo pipefail
+
+VERSION="0.8.0"
+# The public, binary-only release repo. Each release: run scripts/make-dmg.sh, attach the DMG to a release tagged
+# v<version> there, and update VERSION and SHA256 here and in that repo's copy of this script.
+DMG_URL="${POLARIS_DMG_URL:-https://github.com/xhakyu/polaris-releases/releases/download/v$VERSION/Polaris-$VERSION.dmg}"
+SHA256="398688e5a8701447d2591919e0cdb12f7ae0722c3162ccb975abc65ef02c638c"  # from scripts/make-dmg.sh
+APP_DIR="${POLARIS_INSTALL_DIR:-/Applications}"
+
+say() { printf '\033[1m==>\033[0m %s\n' "$1"; }
+fail() { printf '\033[31mPolaris was not installed:\033[0m %s\n' "$1" >&2; exit 1; }
+
+[[ "$(uname -s)" == Darwin ]] || fail "Polaris runs on macOS only."
+[[ "$(uname -m)" == arm64 ]] || fail "Polaris needs a Mac with Apple silicon."
+(( $(sw_vers -productVersion | cut -d. -f1) >= 14 )) || fail "Polaris needs macOS 14 or later."
+
+work=$(mktemp -d)
+mount="$work/volume"
+cleanup() { hdiutil detach "$mount" -quiet 2>/dev/null || true; rm -rf "$work"; }
+trap cleanup EXIT
+
+say "Downloading Polaris $VERSION"
+curl -fL --progress-bar -o "$work/Polaris.dmg" "$DMG_URL" || fail "the download failed ($DMG_URL)."
+echo "$SHA256  $work/Polaris.dmg" | shasum -a 256 -c --status \
+    || fail "the download doesn't match Polaris $VERSION's checksum, so it may have been changed."
+
+mkdir -p "$mount"
+# hdiutil's deprecation notice is noise here; its errors are shown if the image won't open.
+hdiutil attach -nobrowse -readonly -noautoopen -mountpoint "$mount" "$work/Polaris.dmg" >/dev/null 2>"$work/attach.log" \
+    || { cat "$work/attach.log" >&2; fail "the disk image couldn't be opened."; }
+[[ -d "$mount/Polaris.app" ]] || fail "the disk image has no Polaris.app."
+
+say "Installing in $APP_DIR"
+target="$APP_DIR/Polaris.app"
+if [[ -d "$target" ]]; then  # replacing an older copy: quit it first
+    osascript -e "tell application \"$target\" to quit" >/dev/null 2>&1 || true
+    sleep 2
+fi
+sudo=""
+[[ -w "$APP_DIR" ]] || { sudo="sudo"; echo "Your password is needed to write to $APP_DIR."; }
+$sudo rm -rf "$target"
+$sudo ditto "$mount/Polaris.app" "$target"
+
+say "Opening Polaris"
+open "$target"
+echo "Polaris $VERSION is installed. Everything is free for 7 days; after that, enter your license key in Settings › License."
