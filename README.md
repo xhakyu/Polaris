@@ -2,16 +2,16 @@
 
 ![Polaris: your Mac's vitals, sound and focus, one click from the menu bar](assets/hero.png)
 
-Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, study
+Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, Lock In
 timer and notes in the **island panel** that drops out of the notch.
 
 ![The stat panel: live system stats, per-app sound and fan curves](assets/stat-panel.png)
 
-![The island panel: agenda, tasks and a study timer from the notch](assets/island-panel.png)
+![The island panel: agenda, tasks and a Lock In timer from the notch](assets/island-panel.png)
 
 ![Sticky notes: checklists, stacks and pins, synced with Apple Notes](assets/notes.png)
 
-![The glance: your next event, task or study timer, right in the menu bar](assets/glance.png)
+![The glance: your next event, task or Lock In timer, right in the menu bar](assets/glance.png)
 
 ![Free for 7 days, then buy once and keep it](assets/welcome.png)
 
