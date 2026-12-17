@@ -1,25 +1,25 @@
 # Polaris for macOS
 
-![Polaris: your Mac's vitals, sound and focus, one click from the menu bar](assets/hero.png)
+![Polaris: your Mac's vitals, sound and focus, one click from the menu bar](https://github.com/xhakyu/polaris-releases/releases/latest/download/hero.png)
 
 Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, Lock In
 timer and notes in the **island panel** that drops out of the notch.
 
-![A short tour of Polaris: the island panel, the stat panel and Clean](assets/demo.gif)
+![A short tour of Polaris: the island panel, the stat panel and Clean](https://github.com/xhakyu/polaris-releases/releases/latest/download/demo.gif)
 
 Watch it in full quality: [Polaris-demo.mp4](https://github.com/xhakyu/polaris-releases/releases/latest/download/Polaris-demo.mp4).
 
-![The stat panel: live system stats, per-app sound and fan curves](assets/stat-panel.png)
+![The stat panel: live system stats, per-app sound and fan curves](https://github.com/xhakyu/polaris-releases/releases/latest/download/stat-panel.png)
 
-![The island panel: agenda, tasks and a Lock In timer from the notch](assets/island-panel.png)
+![The island panel: agenda, tasks and a Lock In timer from the notch](https://github.com/xhakyu/polaris-releases/releases/latest/download/island-panel.png)
 
-![Clean: find caches, logs and leftovers, then watch the Polaris star sweep them away](assets/clean.png)
+![Clean: find caches, logs and leftovers, then watch the Polaris star sweep them away](https://github.com/xhakyu/polaris-releases/releases/latest/download/clean.png)
 
-![Sticky notes: checklists, stacks and pins, synced with Apple Notes](assets/notes.png)
+![Sticky notes: checklists, stacks and pins, synced with Apple Notes](https://github.com/xhakyu/polaris-releases/releases/latest/download/notes.png)
 
-![The glance: your next event, task or Lock In timer, right in the menu bar](assets/glance.png)
+![The glance: your next event, task or Lock In timer, right in the menu bar](https://github.com/xhakyu/polaris-releases/releases/latest/download/glance.png)
 
-![Free for 7 days, then buy once and keep it](assets/welcome.png)
+![Free for 7 days, then buy once and keep it](https://github.com/xhakyu/polaris-releases/releases/latest/download/welcome.png)
 
 This repository holds only the downloads and the installer. Polaris's source is not public.
 
