@@ -21,6 +21,9 @@ Watch it in full quality: [Polaris-demo.mp4](https://github.com/xhakyu/polaris-r
 
 ![Free for 7 days, then buy once and keep it](https://github.com/xhakyu/polaris-releases/releases/latest/download/welcome.png)
 
+Polaris keeps itself up to date: when a new version is out, Update installs it and restarts Polaris. And when you
+delete an app, Polaris finds the files it left behind and opens Clean with them ready to delete.
+
 This repository holds only the downloads and the installer. Polaris's source is not public.
 
 ## Install
