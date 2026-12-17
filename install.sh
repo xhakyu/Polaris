@@ -1,17 +1,17 @@
 #!/bin/bash
-# Installs Polaris from its release download: the built app only, never the source. Polaris is free for 7 days,
-# then needs a license key (Settings › License).
+# Installs Polaris from its release download: the built app only, never the source. Polaris has a 7-day free trial,
+# started from the app, then needs a license key (Settings › License).
 #
 #   curl -fsSL https://raw.githubusercontent.com/xhakyu/polaris-releases/main/install.sh | bash
 #
 # POLARIS_DMG_URL and POLARIS_INSTALL_DIR override the download and the install folder (for testing).
 set -euo pipefail
 
-VERSION="1.1.2"
+VERSION="1.1.3"
 # The public, binary-only release repo. Each release: run scripts/make-dmg.sh, attach the DMG to a release tagged
 # v<version> there, and update VERSION and SHA256 here and in that repo's copy of this script.
 DMG_URL="${POLARIS_DMG_URL:-https://github.com/xhakyu/polaris-releases/releases/download/v$VERSION/Polaris-$VERSION.dmg}"
-SHA256="8ead0870cc9cee3bb2aa04bedbb86cc59390f15eb72611be86845434e2a28a14"  # from scripts/make-dmg.sh
+SHA256="4b1f62fbe9996b410f3c2a914dbc62bf81ae060f1308ec34ec18d359ac3e3961"  # from scripts/make-dmg.sh
 APP_DIR="${POLARIS_INSTALL_DIR:-/Applications}"
 
 say() { printf '\033[1m==>\033[0m %s\n' "$1"; }
@@ -50,4 +50,4 @@ $sudo ditto "$mount/Polaris.app" "$target"
 
 say "Opening Polaris"
 open "$target"
-echo "Polaris $VERSION is installed. Everything is free for 7 days; after that, enter your license key in Settings › License."
+echo "Polaris $VERSION is installed. Start the 7-day free trial when you're ready, or enter your license key in Settings › License."
