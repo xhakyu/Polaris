@@ -3,7 +3,7 @@
 ![Polaris: your Mac's vitals, sound and focus, one click from the menu bar](https://github.com/xhakyu/polaris/releases/latest/download/hero.png)
 
 Polaris lives in your menu bar: system stats, fans, sound and cleanup in the **stat panel**, and your agenda, Lock In
-timer and notes in the **island panel** that drops out of the notch (or, on Macs without one, from the menu bar).
+timer, notes and clipboard history in the **island panel** that drops out of the notch (or, on Macs without one, from the menu bar).
 
 ![A short tour of Polaris: the island panel, the stat panel and Clean](https://github.com/xhakyu/polaris/releases/latest/download/demo.gif)
 
@@ -16,6 +16,8 @@ Watch it in full quality: [Polaris-demo.mp4](https://github.com/xhakyu/polaris/r
 ![Clean: find caches, logs and leftovers, then watch the Polaris star sweep them away](https://github.com/xhakyu/polaris/releases/latest/download/clean.png)
 
 ![Sticky notes: checklists, stacks and pins, synced with Apple Notes](https://github.com/xhakyu/polaris/releases/latest/download/notes.png)
+
+![Clipboard: everything you copy, from text and links to images and files, a click away](https://github.com/xhakyu/polaris/releases/latest/download/clipboard.png)
 
 ![The glance: your next event, task or Lock In timer, right in the menu bar](https://github.com/xhakyu/polaris/releases/latest/download/glance.png)
 
@@ -41,10 +43,9 @@ Open Anyway.
 
 **Needs:** a Mac with Apple silicon and macOS 14 or later.
 
-**Macs without a notch:** the island panel still works, it just has no notch to come out of. Polaris notices this and
-sets Settings › Island › Shape to No notch: the panel drops down under the glance notice in the menu bar, or opens from
-the button at the top of the stat panel. Resting the pointer at the top of the screen doesn't open it, since there's no
-notch to rest on.
+**Macs without a notch:** the island panel still works, it just has no notch to come out of. It drops down from the
+top center of the screen when you click the glance notice in the menu bar or the island button at the top of the stat
+panel. Polaris notices there's no notch and turns off opening it by resting the pointer at the top of the screen.
 
 ## Permissions
 
@@ -63,10 +64,14 @@ Polaris › Settings › Permissions, and change them any time in System Setting
 | **Administrator password** for Free up memory | Free up memory in the System tab | macOS asks each time it runs. Polaris never sees or stores the password. |
 | **Notifications** | Updates | Tells you when a new version is ready. |
 
+**Clipboard** needs no permission. It keeps what you copy on this Mac only, in Polaris's own folder, and deletes it
+after the time you pick in Settings › Island › Clipboard (24 hours unless you change it). Passwords and other items
+that password managers mark as private are never saved. Clear empties it at any time.
+
 **Network:** Polaris checks GitHub for new versions. It talks to its license server when you start the trial or
 enter or deactivate a key, and once a day after that, sending only your key and an anonymous ID for this Mac (a hash,
 not its serial number). The speed test pings apple.com (or 1.1.1.1 and 8.8.8.8) and runs Apple's own `networkQuality`.
-Polaris has no accounts, ads or analytics, and doesn't send your events, reminders, notes or files anywhere.
+Polaris has no accounts, ads or analytics, and doesn't send your events, reminders, notes, clipboard or files anywhere.
 
 ## Free trial and license
 
@@ -82,5 +87,5 @@ key safe: a lost key, or a key left on a lost Mac, can't be recovered or freed, 
 
 ## Uninstall
 
-Quit Polaris, then move it from Applications to the Trash. Its settings and notes are in
-`~/Library/Application Support/Polaris` and `~/Library/Preferences/com.polaris.Polaris.plist`.
+Quit Polaris, then move it from Applications to the Trash. Its settings, notes and clipboard history
+are in `~/Library/Application Support/Polaris` and `~/Library/Preferences/com.polaris.Polaris.plist`.
