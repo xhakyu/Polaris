@@ -7,11 +7,11 @@
 # POLARIS_DMG_URL and POLARIS_INSTALL_DIR override the download and the install folder (for testing).
 set -euo pipefail
 
-VERSION="1.3.0"
+VERSION="1.3.1"
 # The public, binary-only release repo. Each release: run scripts/make-dmg.sh, attach the DMG to a release tagged
 # v<version> there, and update VERSION and SHA256 here and in that repo's copy of this script.
 DMG_URL="${POLARIS_DMG_URL:-https://github.com/xhakyu/polaris/releases/download/v$VERSION/Polaris-$VERSION.dmg}"
-SHA256="f31ff9b855b0ab206170f6c7bd7bc1981dfddcc273f14410b0a55d2f76dec2d8"  # from scripts/make-dmg.sh
+SHA256="cce7b6f0dc62d800964d4ea68540a3600cadb6cf653cab07210a9d992ca91dfa"  # from scripts/make-dmg.sh
 APP_DIR="${POLARIS_INSTALL_DIR:-/Applications}"
 
 say() { printf '\033[1m==>\033[0m %s\n' "$1"; }
@@ -36,11 +36,13 @@ mkdir -p "$mount"
 hdiutil attach -nobrowse -readonly -noautoopen -mountpoint "$mount" "$work/Polaris.dmg" >/dev/null 2>"$work/attach.log" \
     || { cat "$work/attach.log" >&2; fail "the disk image couldn't be opened."; }
 [[ -d "$mount/Polaris.app" ]] || fail "the disk image has no Polaris.app."
+codesign --verify --deep --strict -R '=identifier "com.polaris.Polaris" and certificate leaf = H"d5818111e78a046282754a0201fa8a524553e04c"' "$mount/Polaris.app" \
+    || fail "Polaris.app did not pass signature verification."
 
 say "Installing in $APP_DIR"
 target="$APP_DIR/Polaris.app"
 if [[ -d "$target" ]]; then  # replacing an older copy: quit it first
-    osascript -e "tell application \"$target\" to quit" >/dev/null 2>&1 || true
+    osascript -e 'on run argv' -e 'tell application (item 1 of argv) to quit' -e 'end run' "$target" >/dev/null 2>&1 || true
     sleep 2
 fi
 sudo=""
